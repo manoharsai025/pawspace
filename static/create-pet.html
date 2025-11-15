@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Pet Profile - PawSpace</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0a0e27;
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.15) 0%, transparent 50%);
+            animation: backgroundShift 20s ease infinite;
+            z-index: 0;
+        }
+        
+        @keyframes backgroundShift {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .container {
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 32px;
+            padding: 48px;
+            max-width: 700px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .logo {
+            font-size: 64px;
+            margin-bottom: 16px;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        h1 {
+            font-size: 32px;
+            background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+        
+        .subtitle {
+            color: #94a3b8;
+            font-size: 16px;
+        }
+        
+        .form-group {
+            margin-bottom: 24px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: #cbd5e1;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 16px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 2px solid rgba(139, 92, 246, 0.2);
+            border-radius: 14px;
+            color: #f8fafc;
+            font-family: inherit;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #8b5cf6;
+            box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .photo-upload {
+            width: 100%;
+            height: 200px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 3px dashed rgba(139, 92, 246, 0.3);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .photo-upload:hover {
+            border-color: #8b5cf6;
+            background: rgba(139, 92, 246, 0.05);
+        }
+        
+        .photo-upload-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+        
+        .photo-upload-text {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+        
+        .photo-preview {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+        
+        .species-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+        
+        .species-option {
+            padding: 20px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 2px solid rgba(139, 92, 246, 0.2);
+            border-radius: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .species-option:hover {
+            border-color: #8b5cf6;
+            background: rgba(139, 92, 246, 0.1);
+            transform: translateY(-4px);
+        }
+        
+        .species-option.selected {
+            border-color: #8b5cf6;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2) 0%, rgba(236, 72, 153, 0.2) 100%);
+            box-shadow: 0 8px 24px rgba(139, 92, 246, 0.3);
+        }
+        
+        .species-icon {
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+        
+        .species-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: #cbd5e1;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            margin-top: 32px;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 18px;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .btn-secondary {
+            background: rgba(100, 116, 139, 0.2);
+            color: #cbd5e1;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(100, 116, 139, 0.3);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            color: white;
+            box-shadow: 0 8px 24px rgba(139, 92, 246, 0.35);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(139, 92, 246, 0.45);
+        }
+        
+        @media (max-width: 640px) {
+            .species-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .container {
+                padding: 32px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">🐾</div>
+            <h1>Create Your Pet's Profile</h1>
+            <p class="subtitle">Let's introduce your furry friend to the community!</p>
+        </div>
+        
+        <form id="petForm">
+            <div class="form-group">
+                <label>Pet Photo</label>
+                <div class="photo-upload" onclick="document.getElementById('photoInput').click()">
+                    <div class="photo-upload-icon">📷</div>
+                    <div class="photo-upload-text">Click to upload a photo</div>
+                    <img id="photoPreview" class="photo-preview" alt="Pet photo">
+                    <input type="file" id="photoInput" accept="image/*" style="display: none;" onchange="previewPhoto(event)">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>What kind of pet?</label>
+                <div class="species-grid">
+                    <div class="species-option" onclick="selectSpecies(this, 'dog')">
+                        <div class="species-icon">🐕</div>
+                        <div class="species-name">Dog</div>
+                    </div>
+                    <div class="species-option" onclick="selectSpecies(this, 'cat')">
+                        <div class="species-icon">🐱</div>
+                        <div class="species-name">Cat</div>
+                    </div>
+                    <div class="species-option" onclick="selectSpecies(this, 'bird')">
+                        <div class="species-icon">🐦</div>
+                        <div class="species-name">Bird</div>
+                    </div>
+                    <div class="species-option" onclick="selectSpecies(this, 'rabbit')">
+                        <div class="species-icon">🐰</div>
+                        <div class="species-name">Rabbit</div>
+                    </div>
+                    <div class="species-option" onclick="selectSpecies(this, 'hamster')">
+                        <div class="species-icon">🐹</div>
+                        <div class="species-name">Hamster</div>
+                    </div>
+                    <div class="species-option" onclick="selectSpecies(this, 'fish')">
+                        <div class="species-icon">🐠</div>
+                        <div class="species-name">Fish</div>
+                    </div>
+                    <div class="species-option" onclick="selectSpecies(this, 'reptile')">
+                        <div class="species-icon">🦎</div>
+                        <div class="species-name">Reptile</div>
+                    </div>
+                    <div class="species-option" onclick="selectSpecies(this, 'other')">
+                        <div class="species-icon">🐾</div>
+                        <div class="species-name">Other</div>
+                    </div>
+                </div>
+                <input type="hidden" id="species" name="species" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Pet's Name</label>
+                <input type="text" id="name" name="name" placeholder="e.g., Max, Luna, Charlie" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Breed (Optional)</label>
+                <input type="text" id="breed" name="breed" placeholder="e.g., Golden Retriever, Persian Cat">
+            </div>
+            
+            <div class="form-group">
+                <label>Age</label>
+                <select id="age" name="age" required>
+                    <option value="">Select age</option>
+                    <option value="0">Less than 1 year</option>
+                    <option value="1">1 year</option>
+                    <option value="2">2 years</option>
+                    <option value="3">3 years</option>
+                    <option value="4">4 years</option>
+                    <option value="5">5 years</option>
+                    <option value="6">6 years</option>
+                    <option value="7">7 years</option>
+                    <option value="8">8 years</option>
+                    <option value="9">9 years</option>
+                    <option value="10">10+ years</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Gender</label>
+                <select id="gender" name="gender" required>
+                    <option value="">Select gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Tell us about your pet</label>
+                <textarea id="bio" name="bio" placeholder="Share your pet's personality, favorite activities, or anything special about them..."></textarea>
+            </div>
+            
+            <div class="btn-group">
+                <button type="button" class="btn btn-secondary" onclick="window.location.href='/static/dashboard.html'">Skip for Now</button>
+                <button type="submit" class="btn btn-primary">Create Profile</button>
+            </div>
+        </form>
+    </div>
+    
+    <script>
+        let selectedSpecies = '';
+        
+        function previewPhoto(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById('photoPreview');
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                    document.querySelector('.photo-upload-icon').style.display = 'none';
+                    document.querySelector('.photo-upload-text').style.display = 'none';
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        function selectSpecies(element, species) {
+            // Remove selected class from all options
+            document.querySelectorAll('.species-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked option
+            element.classList.add('selected');
+            selectedSpecies = species;
+            document.getElementById('species').value = species;
+        }
+        
+        document.getElementById('petForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (!selectedSpecies) {
+                alert('Please select a pet type');
+                return;
+            }
+            
+            // Get form data
+            const formData = {
+                species: selectedSpecies,
+                name: document.getElementById('name').value,
+                breed: document.getElementById('breed').value,
+                age: document.getElementById('age').value,
+                gender: document.getElementById('gender').value,
+                bio: document.getElementById('bio').value
+            };
+            
+            console.log('Pet profile created:', formData);
+            
+            // Show success message
+            alert('🎉 Pet profile created successfully!');
+            
+            // Redirect to dashboard
+            window.location.href = '/static/dashboard.html';
+        });
+    </script>
+</body>
+</html>

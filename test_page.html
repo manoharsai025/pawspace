@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Community - Signup Test</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 500px;
+            width: 100%;
+            padding: 40px;
+        }
+        
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .step {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .step.active {
+            background: #e8eaf6;
+            border-left-color: #764ba2;
+        }
+        
+        .step.completed {
+            background: #e8f5e9;
+            border-left-color: #4caf50;
+        }
+        
+        .step-title {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .step-number {
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .step.completed .step-number {
+            background: #4caf50;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 10px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #764ba2;
+        }
+        
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .message {
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        
+        .success {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #4caf50;
+        }
+        
+        .error {
+            background: #ffebee;
+            color: #c62828;
+            border: 1px solid #f44336;
+        }
+        
+        .info {
+            background: #e3f2fd;
+            color: #1565c0;
+            border: 1px solid #2196f3;
+            font-size: 12px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .code-display {
+            background: #fff3cd;
+            border: 2px dashed #ffc107;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            color: #856404;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            color: #666;
+            font-size: 12px;
+        }
+        
+        .api-link {
+            display: inline-block;
+            margin-top: 10px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .api-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🐾 Pet Community</h1>
+        <p class="subtitle">Secure Invite-Only Signup</p>
+        
+        <!-- Step 1: Initiate Signup -->
+        <div id="step1" class="step active">
+            <div class="step-title">
+                <span class="step-number">1</span>
+                Initiate Signup
+            </div>
+            <input type="email" id="email" placeholder="Email address" value="testuser@example.com">
+            <input type="tel" id="mobile" placeholder="Mobile number (e.g., +12025551234)" value="+12025551234">
+            <input type="text" id="inviteCode" placeholder="Invite code">
+            <div class="info">
+                💡 Check invites.txt for a valid invite code
+            </div>
+            <button onclick="initiateSignup()">Start Signup</button>
+            <div id="step1Message"></div>
+        </div>
+        
+        <!-- Step 2: Verify Email -->
+        <div id="step2" class="step hidden">
+            <div class="step-title">
+                <span class="step-number">2</span>
+                Verify Email
+            </div>
+            <div class="info">
+                📧 Check verification_codes.log for your email code
+            </div>
+            <div id="emailCodeDisplay" class="code-display"></div>
+            <input type="text" id="emailCode" placeholder="Enter 6-digit email code" maxlength="6">
+            <button onclick="verifyEmail()">Verify Email</button>
+            <div id="step2Message"></div>
+        </div>
+        
+        <!-- Step 3: Verify Mobile -->
+        <div id="step3" class="step hidden">
+            <div class="step-title">
+                <span class="step-number">3</span>
+                Verify Mobile
+            </div>
+            <div class="info">
+                📱 Check verification_codes.log for your mobile code
+            </div>
+            <div id="mobileCodeDisplay" class="code-display"></div>
+            <input type="text" id="mobileCode" placeholder="Enter 6-digit mobile code" maxlength="6">
+            <button onclick="verifyMobile()">Verify Mobile</button>
+            <div id="step3Message"></div>
+        </div>
+        
+        <!-- Success -->
+        <div id="success" class="step hidden">
+            <div class="step-title">
+                <span class="step-number">✓</span>
+                Signup Complete!
+            </div>
+            <div class="success">
+                🎉 Welcome to Pet Community! Your account is fully verified.
+            </div>
+            <div id="userInfo" style="margin-top: 15px; font-size: 14px; color: #666;"></div>
+        </div>
+        
+        <div class="footer">
+            <a href="http://localhost:8000/docs" target="_blank" class="api-link">
+                📚 View API Documentation
+            </a>
+            <br>
+            <span style="margin-top: 10px; display: block;">
+                Built with security, privacy, and pet lovers in mind 🐾
+            </span>
+        </div>
+    </div>
+    
+    <script>
+        const API_URL = 'http://localhost:8000/api/v1';
+        let verificationToken = '';
+        
+        function showMessage(elementId, message, type) {
+            const el = document.getElementById(elementId);
+            el.innerHTML = `<div class="message ${type}">${message}</div>`;
+        }
+        
+        function markStepComplete(stepId) {
+            document.getElementById(stepId).classList.add('completed');
+            document.getElementById(stepId).classList.remove('active');
+        }
+        
+        function showStep(stepId) {
+            document.getElementById(stepId).classList.remove('hidden');
+            document.getElementById(stepId).classList.add('active');
+        }
+        
+        async function initiateSignup() {
+            const email = document.getElementById('email').value;
+            const mobile = document.getElementById('mobile').value;
+            const inviteCode = document.getElementById('inviteCode').value;
+            
+            if (!email || !mobile || !inviteCode) {
+                showMessage('step1Message', '❌ Please fill in all fields', 'error');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_URL}/signup/initiate`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: email,
+                        mobile_number: mobile,
+                        invite_code: inviteCode
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    verificationToken = data.verification_token;
+                    showMessage('step1Message', '✅ ' + data.message, 'success');
+                    markStepComplete('step1');
+                    showStep('step2');
+                    
+                    // Simulate showing codes (in real app, these come via email/SMS)
+                    setTimeout(() => {
+                        document.getElementById('emailCodeDisplay').textContent = 
+                            '📧 Check verification_codes.log for your email code';
+                    }, 500);
+                } else {
+                    showMessage('step1Message', '❌ ' + data.detail, 'error');
+                }
+            } catch (error) {
+                showMessage('step1Message', '❌ Network error: ' + error.message, 'error');
+            }
+        }
+        
+        async function verifyEmail() {
+            const code = document.getElementById('emailCode').value;
+            
+            if (!code || code.length !== 6) {
+                showMessage('step2Message', '❌ Please enter a 6-digit code', 'error');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_URL}/signup/verify-email`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        verification_token: verificationToken,
+                        code: code
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showMessage('step2Message', '✅ ' + data.message, 'success');
+                    markStepComplete('step2');
+                    showStep('step3');
+                    
+                    setTimeout(() => {
+                        document.getElementById('mobileCodeDisplay').textContent = 
+                            '📱 Check verification_codes.log for your mobile code';
+                    }, 500);
+                } else {
+                    showMessage('step2Message', '❌ ' + data.detail, 'error');
+                }
+            } catch (error) {
+                showMessage('step2Message', '❌ Network error: ' + error.message, 'error');
+            }
+        }
+        
+        async function verifyMobile() {
+            const code = document.getElementById('mobileCode').value;
+            
+            if (!code || code.length !== 6) {
+                showMessage('step3Message', '❌ Please enter a 6-digit code', 'error');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_URL}/signup/verify-mobile`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        verification_token: verificationToken,
+                        code: code
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showMessage('step3Message', '✅ ' + data.message, 'success');
+                    markStepComplete('step3');
+                    showStep('success');
+                    
+                    document.getElementById('userInfo').innerHTML = `
+                        <strong>User ID:</strong> ${data.user_id}<br>
+                        <strong>Email:</strong> ${data.email} ✅<br>
+                        <strong>Mobile:</strong> ${data.mobile_number} ✅<br>
+                        <strong>Verified:</strong> ${new Date(data.verified_at).toLocaleString()}
+                    `;
+                } else {
+                    showMessage('step3Message', '❌ ' + data.detail, 'error');
+                }
+            } catch (error) {
+                showMessage('step3Message', '❌ Network error: ' + error.message, 'error');
+            }
+        }
+    </script>
+</body>
+</html>

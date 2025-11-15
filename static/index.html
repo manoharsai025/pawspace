@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PawSpace - Where Pet Lovers Connect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #0a0e27;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Animated background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 107, 107, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(72, 219, 251, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(253, 203, 110, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 90% 10%, rgba(132, 250, 176, 0.15) 0%, transparent 50%);
+            animation: backgroundShift 20s ease infinite;
+            z-index: 0;
+        }
+        
+        @keyframes backgroundShift {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+        }
+        
+        .main-wrapper {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border-radius: 32px;
+            box-shadow: 
+                0 30px 90px rgba(0, 0, 0, 0.3),
+                0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+            max-width: 520px;
+            width: 100%;
+            padding: 50px 45px;
+            animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, 
+                #ff6b6b 0%, 
+                #48dbfb 25%, 
+                #fdcb6e 50%, 
+                #84fab0 75%, 
+                #ff6b6b 100%);
+            background-size: 200% 100%;
+            animation: gradientShift 3s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .logo {
+            text-align: center;
+            font-size: 72px;
+            margin-bottom: 15px;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.1));
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .brand-name {
+            text-align: center;
+            margin-bottom: 8px;
+        }
+        
+        h1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 0;
+            font-size: 42px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+        
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 35px;
+            font-size: 16px;
+            text-align: center;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+        
+        .tagline {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 13px;
+            margin-bottom: 30px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .step {
+            margin-bottom: 25px;
+            padding: 28px;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border-radius: 20px;
+            border: 2px solid transparent;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .step::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #cbd5e1 0%, #94a3b8 100%);
+            transition: all 0.4s;
+        }
+        
+        .step.active {
+            background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%);
+            border-color: rgba(139, 92, 246, 0.2);
+            box-shadow: 
+                0 8px 32px rgba(139, 92, 246, 0.15),
+                0 0 0 1px rgba(139, 92, 246, 0.1) inset;
+            transform: scale(1.02);
+        }
+        
+        .step.active::before {
+            background: linear-gradient(180deg, #8b5cf6 0%, #7c3aed 100%);
+            width: 5px;
+        }
+        
+        .step.completed {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            border-color: rgba(16, 185, 129, 0.2);
+            box-shadow: 0 4px 20px rgba(16, 185, 129, 0.1);
+        }
+        
+        .step.completed::before {
+            background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+        }
+        
+        .step.hidden {
+            display: none;
+        }
+        
+        .step-title {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+        }
+        
+        .step-number {
+            background: linear-gradient(135deg, #94a3b8 0%, #64748b 100%);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s;
+        }
+        
+        .step.active .step-number {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+            transform: scale(1.1);
+        }
+        
+        .step.completed .step-number {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3);
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: #475569;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 0.3px;
+        }
+        
+        input {
+            width: 100%;
+            padding: 16px 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            font-size: 15px;
+            margin-bottom: 18px;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            font-family: inherit;
+            background: white;
+            color: #1e293b;
+            font-weight: 500;
+        }
+        
+        input::placeholder {
+            color: #94a3b8;
+            font-weight: 400;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #8b5cf6;
+            box-shadow: 
+                0 0 0 4px rgba(139, 92, 246, 0.1),
+                0 4px 12px rgba(139, 92, 246, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        input:hover:not(:focus) {
+            border-color: #cbd5e1;
+        }
+        
+        button {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 50%, #6d28d9 100%);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 
+                0 8px 24px rgba(139, 92, 246, 0.35),
+                0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        button:hover::before {
+            left: 100%;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 
+                0 12px 32px rgba(139, 92, 246, 0.45),
+                0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+        }
+        
+        button:active {
+            transform: translateY(-1px);
+        }
+        
+        button:disabled {
+            background: linear-gradient(135deg, #cbd5e1 0%, #94a3b8 100%);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        button.secondary {
+            background: linear-gradient(135deg, #64748b 0%, #475569 100%);
+            box-shadow: 0 4px 16px rgba(100, 116, 139, 0.3);
+        }
+        
+        button.secondary:hover {
+            box-shadow: 0 8px 24px rgba(100, 116, 139, 0.4);
+        }
+        
+        .message {
+            padding: 14px;
+            border-radius: 10px;
+            margin-top: 15px;
+            font-size: 14px;
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .success {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border: 2px solid #4caf50;
+        }
+        
+        .error {
+            background: #ffebee;
+            color: #c62828;
+            border: 2px solid #f44336;
+        }
+        
+        .info {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            color: #92400e;
+            border: 2px solid #fbbf24;
+            font-size: 13px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            box-shadow: 0 2px 8px rgba(251, 191, 36, 0.15);
+        }
+        
+        .info::before {
+            content: '🔒';
+            font-size: 18px;
+        }
+        
+        .code-display {
+            background: #fff3cd;
+            border: 2px dashed #ffc107;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            color: #856404;
+            letter-spacing: 3px;
+        }
+        
+        .footer {
+            margin-top: 35px;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 13px;
+            font-weight: 500;
+            padding-top: 25px;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .security-badges {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .badge::before {
+            content: '✓';
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border-radius: 50%;
+            font-size: 10px;
+            line-height: 16px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            margin-left: 10px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .success-icon {
+            font-size: 100px;
+            text-align: center;
+            margin: 25px 0;
+            animation: celebrate 1s ease-out;
+            filter: drop-shadow(0 8px 24px rgba(139, 92, 246, 0.3));
+        }
+        
+        @keyframes celebrate {
+            0% { transform: scale(0) rotate(-180deg); opacity: 0; }
+            50% { transform: scale(1.3) rotate(10deg); }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+        
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #8b5cf6;
+            position: absolute;
+            animation: confetti-fall 3s ease-out forwards;
+        }
+        
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .user-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        
+        .user-info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .user-info-row:last-child {
+            border-bottom: none;
+        }
+        
+        .user-info-label {
+            font-weight: 600;
+            color: #666;
+        }
+        
+        .user-info-value {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-wrapper">
+        <div class="container">
+            <div class="logo">🐾</div>
+            <div class="brand-name">
+                <h1>PawSpace</h1>
+            </div>
+            <p class="tagline">A Peaceful Space for Pet Lovers</p>
+            <p class="subtitle">Connect authentically. Share joyfully. Love unconditionally.<br>Your pet's story deserves a better home.</p>
+        
+        <!-- Step 1: Initiate Signup -->
+        <div id="step1" class="step active">
+            <div class="step-title">
+                <span class="step-number">1</span>
+                Create Your Account
+            </div>
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="your@email.com" required>
+            
+            <label for="mobile">Mobile Number</label>
+            <input type="tel" id="mobile" placeholder="+12025551234" required>
+            <div style="font-size: 12px; color: #64748b; margin-top: -12px; margin-bottom: 15px;">
+                Format: +[country code][number] (e.g., +12025551234 for US)
+            </div>
+            
+            <label for="inviteCode">Invite Code</label>
+            <input type="text" id="inviteCode" placeholder="Enter your invite code" required>
+            
+            <div class="info">
+                Your data is encrypted and secure. We'll send verification codes to your email and phone.
+            </div>
+            
+            <button onclick="initiateSignup()" id="btn1">
+                Get Started
+            </button>
+            <div id="step1Message"></div>
+        </div>
+        
+        <!-- Step 2: Verify Email -->
+        <div id="step2" class="step hidden">
+            <div class="step-title">
+                <span class="step-number">2</span>
+                Verify Your Email
+            </div>
+            <div class="info">
+                📧 We've sent a 6-digit code to your email. Check your inbox (and spam folder).
+            </div>
+            
+            <label for="emailCode">Email Verification Code</label>
+            <input type="text" id="emailCode" placeholder="000000" maxlength="6" pattern="[0-9]{6}" required>
+            
+            <button onclick="verifyEmail()" id="btn2">
+                Verify Email
+            </button>
+            <button onclick="resendCode('email')" class="secondary" style="margin-top: 10px;">
+                Resend Code
+            </button>
+            <div id="step2Message"></div>
+        </div>
+        
+        <!-- Step 3: Verify Mobile -->
+        <div id="step3" class="step hidden">
+            <div class="step-title">
+                <span class="step-number">3</span>
+                Verify Your Phone
+            </div>
+            <div class="info">
+                📱 We've sent a 6-digit code to your phone via SMS.
+            </div>
+            
+            <label for="mobileCode">SMS Verification Code</label>
+            <input type="text" id="mobileCode" placeholder="000000" maxlength="6" pattern="[0-9]{6}" required>
+            
+            <button onclick="verifyMobile()" id="btn3">
+                Verify Phone
+            </button>
+            <button onclick="resendCode('mobile')" class="secondary" style="margin-top: 10px;">
+                Resend Code
+            </button>
+            <div id="step3Message"></div>
+        </div>
+        
+        <!-- Step 4: Set Password -->
+        <div id="step4" class="step hidden">
+            <div class="step-title">
+                <span class="step-number">4</span>
+                Create Your Password
+            </div>
+            <div class="info">
+                Create a secure password to protect your account.
+            </div>
+            
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="At least 8 characters" minlength="8" required>
+            
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" id="confirmPassword" placeholder="Re-enter your password" minlength="8" required>
+            
+            <button onclick="setPassword()" id="btn4">
+                Complete Signup
+            </button>
+            <div id="step4Message"></div>
+        </div>
+        
+        <!-- Success -->
+        <div id="success" class="step hidden">
+            <div class="success-icon">🎉</div>
+            <div class="step-title" style="justify-content: center;">
+                Welcome to PawSpace!
+            </div>
+            <div class="success">
+                Your account has been successfully created and verified. You're now part of our exclusive community!
+            </div>
+            <div id="userInfo" class="user-info"></div>
+            <div style="text-align: center; margin-top: 20px; color: #8b5cf6; font-weight: 600; animation: pulse 2s infinite;">
+                Let's create your pet's profile...
+            </div>
+        </div>
+        
+            <div class="footer">
+                <div class="security-badges">
+                    <span class="badge">End-to-End Encrypted</span>
+                    <span class="badge">GDPR Compliant</span>
+                    <span class="badge">Ad-Free</span>
+                </div>
+                <div style="margin-top: 20px;">
+                    Built with security, privacy, and pet lovers in mind 🐾
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Get API URL from current location
+        const API_URL = window.location.origin + '/api/v1';
+        let verificationToken = '';
+        let userEmail = '';
+        let userMobile = '';
+        
+        function showMessage(elementId, message, type) {
+            const el = document.getElementById(elementId);
+            el.innerHTML = `<div class="message ${type}">${message}</div>`;
+        }
+        
+        function markStepComplete(stepId) {
+            document.getElementById(stepId).classList.add('completed');
+            document.getElementById(stepId).classList.remove('active');
+        }
+        
+        function showStep(stepId) {
+            document.getElementById(stepId).classList.remove('hidden');
+            document.getElementById(stepId).classList.add('active');
+            document.getElementById(stepId).scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        
+        function setButtonLoading(buttonId, loading) {
+            const btn = document.getElementById(buttonId);
+            if (loading) {
+                btn.disabled = true;
+                btn.innerHTML += '<span class="spinner"></span>';
+            } else {
+                btn.disabled = false;
+                btn.innerHTML = btn.innerHTML.replace('<span class="spinner"></span>', '');
+            }
+        }
+        
+        async function initiateSignup() {
+            const email = document.getElementById('email').value.trim();
+            let mobile = document.getElementById('mobile').value.trim();
+            const inviteCode = document.getElementById('inviteCode').value.trim();
+            
+            if (!email || !mobile || !inviteCode) {
+                showMessage('step1Message', '❌ Please fill in all fields', 'error');
+                return;
+            }
+            
+            // Auto-add + if missing
+            if (!mobile.startsWith('+')) {
+                mobile = '+' + mobile;
+                document.getElementById('mobile').value = mobile;
+            }
+            
+            // Validate phone format
+            if (mobile.length < 10 || !mobile.match(/^\+\d{10,15}$/)) {
+                showMessage('step1Message', '❌ Invalid phone format. Use: +[country code][number] (e.g., +12025551234)', 'error');
+                return;
+            }
+            
+            setButtonLoading('btn1', true);
+            
+            try {
+                const response = await fetch(`${API_URL}/signup/initiate`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: email,
+                        mobile_number: mobile,
+                        invite_code: inviteCode
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    verificationToken = data.verification_token;
+                    userEmail = email;
+                    userMobile = mobile;
+                    showMessage('step1Message', '✅ ' + data.message, 'success');
+                    setTimeout(() => {
+                        markStepComplete('step1');
+                        showStep('step2');
+                    }, 1000);
+                } else {
+                    showMessage('step1Message', '❌ ' + data.detail, 'error');
+                }
+            } catch (error) {
+                showMessage('step1Message', '❌ Network error. Please check your connection.', 'error');
+            } finally {
+                setButtonLoading('btn1', false);
+            }
+        }
+        
+        async function verifyEmail() {
+            const code = document.getElementById('emailCode').value.trim();
+            
+            if (!code || code.length !== 6) {
+                showMessage('step2Message', '❌ Please enter a valid 6-digit code', 'error');
+                return;
+            }
+            
+            setButtonLoading('btn2', true);
+            
+            try {
+                const response = await fetch(`${API_URL}/signup/verify-email`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        verification_token: verificationToken,
+                        code: code
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showMessage('step2Message', '✅ ' + data.message, 'success');
+                    setTimeout(() => {
+                        markStepComplete('step2');
+                        showStep('step3');
+                    }, 1000);
+                } else {
+                    showMessage('step2Message', '❌ ' + data.detail, 'error');
+                }
+            } catch (error) {
+                showMessage('step2Message', '❌ Network error. Please try again.', 'error');
+            } finally {
+                setButtonLoading('btn2', false);
+            }
+        }
+        
+        async function verifyMobile() {
+            const code = document.getElementById('mobileCode').value.trim();
+            
+            if (!code || code.length !== 6) {
+                showMessage('step3Message', '❌ Please enter a valid 6-digit code', 'error');
+                return;
+            }
+            
+            setButtonLoading('btn3', true);
+            
+            try {
+                const response = await fetch(`${API_URL}/signup/verify-mobile`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        verification_token: verificationToken,
+                        code: code
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showMessage('step3Message', '✅ ' + data.message, 'success');
+                    setTimeout(() => {
+                        markStepComplete('step3');
+                        showStep('step4');
+                    }, 1000);
+                } else {
+                    showMessage('step3Message', '❌ ' + data.detail, 'error');
+                }
+            } catch (error) {
+                showMessage('step3Message', '❌ Network error. Please try again.', 'error');
+            } finally {
+                setButtonLoading('btn3', false);
+            }
+        }
+        
+        async function setPassword() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (!password || !confirmPassword) {
+                showMessage('step4Message', '❌ Please fill in both password fields', 'error');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showMessage('step4Message', '❌ Passwords do not match', 'error');
+                return;
+            }
+            
+            if (password.length < 8) {
+                showMessage('step4Message', '❌ Password must be at least 8 characters', 'error');
+                return;
+            }
+            
+            setButtonLoading('btn4', true);
+            
+            try {
+                const response = await fetch(`${API_URL}/auth/set-password`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        verification_token: verificationToken,
+                        password: password,
+                        confirm_password: confirmPassword
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showMessage('step4Message', '✅ ' + data.message, 'success');
+                    
+                    // Auto-login after password is set
+                    const email = document.getElementById('email').value;
+                    const password = document.getElementById('password').value;
+                    
+                    // Attempt login
+                    const loginResponse = await fetch(`${API_URL}/auth/login`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email, password })
+                    });
+                    
+                    if (loginResponse.ok) {
+                        const loginData = await loginResponse.json();
+                        
+                        // Store auth token
+                        localStorage.setItem('auth_token', loginData.access_token);
+                        localStorage.setItem('user_id', loginData.user_id);
+                        localStorage.setItem('user_email', loginData.email);
+                        
+                        setTimeout(() => {
+                            markStepComplete('step4');
+                            showStep('success');
+                            
+                            // Show success message
+                            document.getElementById('userInfo').innerHTML = `
+                                <div style="text-align: center; padding: 20px;">
+                                    <div style="font-size: 48px; margin-bottom: 16px;">🎉</div>
+                                    <div style="font-size: 20px; font-weight: 600; margin-bottom: 8px; color: #8b5cf6;">
+                                        Welcome to PawSpace!
+                                    </div>
+                                    <div style="color: #64748b; margin-bottom: 20px;">
+                                        Let's create your pet's profile
+                                    </div>
+                                </div>
+                            `;
+                            
+                            createConfetti();
+                            
+                            // Redirect to pet profile creation after 3 seconds
+                            setTimeout(() => {
+                                window.location.href = '/static/create-pet.html';
+                            }, 3000);
+                        }, 1000);
+                    }
+                } else {
+                    showMessage('step4Message', '❌ ' + data.detail, 'error');
+                }
+            } catch (error) {
+                showMessage('step4Message', '❌ Network error. Please try again.', 'error');
+            } finally {
+                setButtonLoading('btn4', false);
+            }
+        }
+        
+        async function resendCode(type) {
+            try {
+                const response = await fetch(`${API_URL}/signup/resend-code`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        verification_token: verificationToken,
+                        code_type: type
+                    })
+                });
+                
+                const data = await response.json();
+                const messageId = type === 'email' ? 'step2Message' : 'step3Message';
+                
+                if (response.ok) {
+                    showMessage(messageId, '✅ New code sent!', 'success');
+                } else {
+                    showMessage(messageId, '❌ ' + data.detail, 'error');
+                }
+            } catch (error) {
+                const messageId = type === 'email' ? 'step2Message' : 'step3Message';
+                showMessage(messageId, '❌ Failed to resend code', 'error');
+            }
+        }
+        
+        function displayUserInfo(data) {
+            const verifiedDate = new Date(data.verified_at).toLocaleString();
+            document.getElementById('userInfo').innerHTML = `
+                <div class="user-info-row">
+                    <span class="user-info-label">Email:</span>
+                    <span class="user-info-value">${data.email} ✅</span>
+                </div>
+                <div class="user-info-row">
+                    <span class="user-info-label">Phone:</span>
+                    <span class="user-info-value">${data.mobile_number} ✅</span>
+                </div>
+                <div class="user-info-row">
+                    <span class="user-info-label">User ID:</span>
+                    <span class="user-info-value">${data.user_id}</span>
+                </div>
+                <div class="user-info-row">
+                    <span class="user-info-label">Joined:</span>
+                    <span class="user-info-value">${verifiedDate}</span>
+                </div>
+            `;
+            
+            // Trigger confetti
+            createConfetti();
+        }
+        
+        function createConfetti() {
+            const colors = ['#8b5cf6', '#10b981', '#f59e0b', '#ef4444', '#3b82f6', '#ec4899'];
+            const container = document.querySelector('.container');
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    container.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 30);
+            }
+        }
+        
+        // Auto-focus on code inputs
+        document.getElementById('emailCode')?.addEventListener('input', function(e) {
+            if (e.target.value.length === 6) {
+                document.getElementById('btn2').focus();
+            }
+        });
+        
+        document.getElementById('mobileCode')?.addEventListener('input', function(e) {
+            if (e.target.value.length === 6) {
+                document.getElementById('btn3').focus();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PawSpace - Your Pet Community</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0a0e27;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        
+        /* Animated background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(245, 158, 11, 0.1) 0%, transparent 50%);
+            animation: backgroundShift 20s ease infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        @keyframes backgroundShift {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            z-index: 1000;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo {
+            font-size: 32px;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        .brand-name {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .search-bar {
+            flex: 1;
+            max-width: 500px;
+            margin: 0 32px;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 12px 20px 12px 48px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 2px solid rgba(139, 92, 246, 0.2);
+            border-radius: 24px;
+            color: #f8fafc;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: #8b5cf6;
+            box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1);
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .icon-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(139, 92, 246, 0.1);
+            border: none;
+            color: #8b5cf6;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .icon-btn:hover {
+            background: rgba(139, 92, 246, 0.2);
+            transform: scale(1.1);
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 8px;
+            height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+            border: 2px solid #1e293b;
+        }
+        
+        .user-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .user-avatar:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.2);
+        }
+        
+        .user-menu {
+            position: absolute;
+            top: 65px;
+            right: 24px;
+            background: rgba(30, 41, 59, 0.98);
+            backdrop-filter: blur(20px);
+            border-radius: 16px;
+            padding: 8px;
+            min-width: 200px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1001;
+        }
+        
+        .menu-item {
+            padding: 12px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #cbd5e1;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .menu-item:hover {
+            background: rgba(139, 92, 246, 0.1);
+            color: #8b5cf6;
+        }
+        
+        .menu-divider {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+            margin: 8px 0;
+        }
+        
+        /* Main Layout */
+        .main-container {
+            display: flex;
+            margin-top: 70px;
+            min-height: calc(100vh - 70px);
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Left Sidebar */
+        .left-sidebar {
+            width: 280px;
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 24px;
+            position: fixed;
+            height: calc(100vh - 70px);
+            overflow-y: auto;
+        }
+        
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 18px;
+            border-radius: 12px;
+            color: #94a3b8;
+            text-decoration: none;
+            transition: all 0.3s;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .nav-item:hover {
+            background: rgba(139, 92, 246, 0.1);
+            color: #8b5cf6;
+            transform: translateX(4px);
+        }
+        
+        .nav-item.active {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2) 0%, rgba(236, 72, 153, 0.2) 100%);
+            color: #8b5cf6;
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.2);
+        }
+        
+        .nav-icon {
+            font-size: 22px;
+        }
+        
+        /* Main Feed */
+        .main-feed {
+            flex: 1;
+            margin-left: 280px;
+            margin-right: 360px;
+            padding: 32px;
+            max-width: 680px;
+        }
+        
+        /* Create Post */
+        .create-post {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .create-post-input {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        
+        .create-post-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        
+        .create-post-textarea {
+            flex: 1;
+            background: rgba(15, 23, 42, 0.6);
+            border: 2px solid rgba(139, 92, 246, 0.2);
+            border-radius: 16px;
+            padding: 16px;
+            color: #f8fafc;
+            font-family: inherit;
+            font-size: 15px;
+            resize: none;
+            min-height: 80px;
+            transition: all 0.3s;
+        }
+        
+        .create-post-textarea:focus {
+            outline: none;
+            border-color: #8b5cf6;
+            box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1);
+        }
+        
+        .create-post-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .post-action-btns {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .action-btn {
+            padding: 10px 16px;
+            background: rgba(139, 92, 246, 0.1);
+            border: none;
+            border-radius: 10px;
+            color: #8b5cf6;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .action-btn:hover {
+            background: rgba(139, 92, 246, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .post-btn {
+            padding: 12px 32px;
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .post-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(139, 92, 246, 0.4);
+        }
+        
+        /* Post Card */
+        .post-card {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+        
+        .post-card:hover {
+            border-color: rgba(139, 92, 246, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        .post-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        
+        .post-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+        
+        .post-user-info {
+            flex: 1;
+        }
+        
+        .post-username {
+            font-weight: 600;
+            color: #f8fafc;
+            margin-bottom: 2px;
+        }
+        
+        .post-time {
+            font-size: 13px;
+            color: #64748b;
+        }
+        
+        .post-content {
+            color: #cbd5e1;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+        
+        .post-image {
+            width: 100%;
+            border-radius: 16px;
+            margin-bottom: 16px;
+            max-height: 500px;
+            object-fit: cover;
+        }
+        
+        .post-actions {
+            display: flex;
+            gap: 24px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .post-action {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .post-action:hover {
+            color: #8b5cf6;
+        }
+        
+        .post-action.liked {
+            color: #ef4444;
+        }
+        
+        /* Right Sidebar */
+        .right-sidebar {
+            width: 360px;
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(20px);
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 24px;
+            position: fixed;
+            right: 0;
+            height: calc(100vh - 70px);
+            overflow-y: auto;
+        }
+        
+        .sidebar-section {
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #f8fafc;
+        }
+        
+        .suggestion-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 12px;
+            transition: all 0.3s;
+            margin-bottom: 8px;
+        }
+        
+        .suggestion-item:hover {
+            background: rgba(139, 92, 246, 0.1);
+        }
+        
+        .suggestion-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        
+        .suggestion-info {
+            flex: 1;
+        }
+        
+        .suggestion-name {
+            font-weight: 600;
+            font-size: 14px;
+            color: #f8fafc;
+        }
+        
+        .suggestion-meta {
+            font-size: 12px;
+            color: #64748b;
+        }
+        
+        .follow-btn {
+            padding: 8px 16px;
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .follow-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4);
+        }
+        
+        /* Responsive */
+        @media (max-width: 1400px) {
+            .right-sidebar {
+                display: none;
+            }
+            .main-feed {
+                margin-right: 32px;
+            }
+        }
+        
+        @media (max-width: 1024px) {
+            .left-sidebar {
+                width: 80px;
+            }
+            .nav-item span {
+                display: none;
+            }
+            .main-feed {
+                margin-left: 80px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .left-sidebar {
+                display: none;
+            }
+            .main-feed {
+                margin-left: 0;
+                padding: 16px;
+            }
+            .search-bar {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo-section">
+            <div class="logo">🐾</div>
+            <div class="brand-name">PawSpace</div>
+        </div>
+        
+        <div class="search-bar">
+            <input type="text" class="search-input" placeholder="Search pets, friends, or posts...">
+        </div>
+        
+        <div class="header-actions">
+            <button class="icon-btn">🏠</button>
+            <button class="icon-btn">
+                💬
+                <span class="notification-badge"></span>
+            </button>
+            <button class="icon-btn">
+                🔔
+                <span class="notification-badge"></span>
+            </button>
+            <div class="user-avatar" onclick="toggleUserMenu()">JD</div>
+            <div id="userMenu" class="user-menu" style="display: none;">
+                <div class="menu-item" onclick="window.location.href='/static/dashboard.html'">🏠 Home</div>
+                <div class="menu-item" onclick="window.location.href='#'">👤 Profile</div>
+                <div class="menu-item" onclick="window.location.href='#'">⚙️ Settings</div>
+                <div class="menu-divider"></div>
+                <div class="menu-item" onclick="logout()">🚪 Logout</div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Left Sidebar -->
+        <aside class="left-sidebar">
+            <a href="#" class="nav-item active">
+                <span class="nav-icon">🏠</span>
+                <span>Home</span>
+            </a>
+            <a href="#" class="nav-item">
+                <span class="nav-icon">🔍</span>
+                <span>Explore</span>
+            </a>
+            <a href="#" class="nav-item">
+                <span class="nav-icon">💬</span>
+                <span>Messages</span>
+            </a>
+            <a href="#" class="nav-item">
+                <span class="nav-icon">🎯</span>
+                <span>Playdates</span>
+            </a>
+            <a href="#" class="nav-item">
+                <span class="nav-icon">🐾</span>
+                <span>My Pets</span>
+            </a>
+            <a href="#" class="nav-item">
+                <span class="nav-icon">❤️</span>
+                <span>Favorites</span>
+            </a>
+            <a href="#" class="nav-item">
+                <span class="nav-icon">⚙️</span>
+                <span>Settings</span>
+            </a>
+        </aside>
+        
+        <!-- Main Feed -->
+        <main class="main-feed">
+            <!-- Create Post -->
+            <div class="create-post">
+                <div class="create-post-input">
+                    <div class="create-post-avatar">JD</div>
+                    <textarea class="create-post-textarea" placeholder="Share your pet's moment..."></textarea>
+                </div>
+                <div class="create-post-actions">
+                    <div class="post-action-btns">
+                        <button class="action-btn">📷 Photo</button>
+                        <button class="action-btn">🎥 Video</button>
+                        <button class="action-btn">😊 Feeling</button>
+                    </div>
+                    <button class="post-btn">Post</button>
+                </div>
+            </div>
+            
+            <!-- Post Cards -->
+            <div class="post-card">
+                <div class="post-header">
+                    <div class="post-avatar">🐕</div>
+                    <div class="post-user-info">
+                        <div class="post-username">Max & Sarah</div>
+                        <div class="post-time">2 hours ago</div>
+                    </div>
+                    <button class="icon-btn" style="margin-left: auto;">⋯</button>
+                </div>
+                <div class="post-content">
+                    Just had the best walk in the park! Max made 3 new friends today 🐾✨
+                </div>
+                <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=800" alt="Dog in park" class="post-image">
+                <div class="post-actions">
+                    <div class="post-action liked">
+                        <span>❤️</span>
+                        <span>234</span>
+                    </div>
+                    <div class="post-action">
+                        <span>💬</span>
+                        <span>45</span>
+                    </div>
+                    <div class="post-action">
+                        <span>🔄</span>
+                        <span>12</span>
+                    </div>
+                    <div class="post-action">
+                        <span>📤</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="post-card">
+                <div class="post-header">
+                    <div class="post-avatar" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">🐱</div>
+                    <div class="post-user-info">
+                        <div class="post-username">Luna & Mike</div>
+                        <div class="post-time">5 hours ago</div>
+                    </div>
+                    <button class="icon-btn" style="margin-left: auto;">⋯</button>
+                </div>
+                <div class="post-content">
+                    Luna discovered the joy of cardboard boxes today 📦😸 She's been in there for 3 hours!
+                </div>
+                <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=800" alt="Cat in box" class="post-image">
+                <div class="post-actions">
+                    <div class="post-action">
+                        <span>❤️</span>
+                        <span>189</span>
+                    </div>
+                    <div class="post-action">
+                        <span>💬</span>
+                        <span>32</span>
+                    </div>
+                    <div class="post-action">
+                        <span>🔄</span>
+                        <span>8</span>
+                    </div>
+                    <div class="post-action">
+                        <span>📤</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="post-card">
+                <div class="post-header">
+                    <div class="post-avatar" style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);">🐦</div>
+                    <div class="post-user-info">
+                        <div class="post-username">Charlie & Emma</div>
+                        <div class="post-time">1 day ago</div>
+                    </div>
+                    <button class="icon-btn" style="margin-left: auto;">⋯</button>
+                </div>
+                <div class="post-content">
+                    Charlie learned a new song today! 🎵 He's been singing it non-stop. So proud of my little musician! 🎶
+                </div>
+                <div class="post-actions">
+                    <div class="post-action">
+                        <span>❤️</span>
+                        <span>156</span>
+                    </div>
+                    <div class="post-action">
+                        <span>💬</span>
+                        <span>28</span>
+                    </div>
+                    <div class="post-action">
+                        <span>🔄</span>
+                        <span>5</span>
+                    </div>
+                    <div class="post-action">
+                        <span>📤</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Right Sidebar -->
+        <aside class="right-sidebar">
+            <div class="sidebar-section">
+                <div class="section-title">Suggested Friends</div>
+                <div class="suggestion-item">
+                    <div class="suggestion-avatar">🐕</div>
+                    <div class="suggestion-info">
+                        <div class="suggestion-name">Buddy & Tom</div>
+                        <div class="suggestion-meta">Golden Retriever • 2.3km away</div>
+                    </div>
+                    <button class="follow-btn">Follow</button>
+                </div>
+                <div class="suggestion-item">
+                    <div class="suggestion-avatar" style="background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);">🐱</div>
+                    <div class="suggestion-info">
+                        <div class="suggestion-name">Whiskers & Lisa</div>
+                        <div class="suggestion-meta">Persian Cat • 1.8km away</div>
+                    </div>
+                    <button class="follow-btn">Follow</button>
+                </div>
+                <div class="suggestion-item">
+                    <div class="suggestion-avatar" style="background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);">🐰</div>
+                    <div class="suggestion-info">
+                        <div class="suggestion-name">Fluffy & Anna</div>
+                        <div class="suggestion-meta">Rabbit • 3.5km away</div>
+                    </div>
+                    <button class="follow-btn">Follow</button>
+                </div>
+            </div>
+            
+            <div class="sidebar-section">
+                <div class="section-title">Trending Topics</div>
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <div style="padding: 12px; background: rgba(139, 92, 246, 0.1); border-radius: 10px; cursor: pointer;">
+                        <div style="font-weight: 600; color: #8b5cf6; margin-bottom: 4px;">#PetPhotography</div>
+                        <div style="font-size: 12px; color: #64748b;">2.3k posts today</div>
+                    </div>
+                    <div style="padding: 12px; background: rgba(16, 185, 129, 0.1); border-radius: 10px; cursor: pointer;">
+                        <div style="font-weight: 600; color: #10b981; margin-bottom: 4px;">#PlaydateWeekend</div>
+                        <div style="font-size: 12px; color: #64748b;">1.8k posts today</div>
+                    </div>
+                    <div style="padding: 12px; background: rgba(245, 158, 11, 0.1); border-radius: 10px; cursor: pointer;">
+                        <div style="font-weight: 600; color: #f59e0b; margin-bottom: 4px;">#PetCare</div>
+                        <div style="font-size: 12px; color: #64748b;">1.2k posts today</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar-section">
+                <div class="section-title">Upcoming Events</div>
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <div style="padding: 12px; background: rgba(15, 23, 42, 0.6); border-radius: 10px; border: 1px solid rgba(139, 92, 246, 0.2);">
+                        <div style="font-weight: 600; margin-bottom: 4px;">🎉 Pet Meetup</div>
+                        <div style="font-size: 12px; color: #64748b; margin-bottom: 8px;">Saturday, 2:00 PM</div>
+                        <div style="font-size: 12px; color: #94a3b8;">Central Park • 45 attending</div>
+                    </div>
+                    <div style="padding: 12px; background: rgba(15, 23, 42, 0.6); border-radius: 10px; border: 1px solid rgba(16, 185, 129, 0.2);">
+                        <div style="font-weight: 600; margin-bottom: 4px;">🏃 Dog Walk</div>
+                        <div style="font-size: 12px; color: #64748b; margin-bottom: 8px;">Sunday, 9:00 AM</div>
+                        <div style="font-size: 12px; color: #94a3b8;">Riverside Trail • 32 attending</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+    
+    <script>
+        // Check if user is logged in
+        const authToken = localStorage.getItem('auth_token');
+        const userEmail = localStorage.getItem('user_email');
+        
+        if (!authToken) {
+            // Redirect to login if not authenticated
+            window.location.href = '/static/login.html';
+        }
+        
+        // Update user avatar with initials
+        if (userEmail) {
+            const initials = userEmail.substring(0, 2).toUpperCase();
+            document.querySelector('.user-avatar').textContent = initials;
+            document.querySelector('.create-post-avatar').textContent = initials;
+        }
+        
+        function toggleUserMenu() {
+            const menu = document.getElementById('userMenu');
+            menu.style.display = menu.style.display === 'none' ? 'block' : 'none';
+        }
+        
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('auth_token');
+                localStorage.removeItem('user_id');
+                localStorage.removeItem('user_email');
+                window.location.href = '/static/login.html';
+            }
+        }
+        
+        // Close menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const menu = document.getElementById('userMenu');
+            const avatar = document.querySelector('.user-avatar');
+            
+            if (!avatar.contains(event.target) && !menu.contains(event.target)) {
+                menu.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
